@@ -1,20 +1,20 @@
-"""Your fridge light saw everything at 3 a.m. — one line."""
-
+# The fridge bulb witnessed the lasagna incident; here is its testimony.
 import os
-from pathlib import Path
 
-LINE = (
+CONFESSION = (
     "3 a.m. I lit him eating your labelled lasagna, whispering "
     "'just levelling it'; at breakfast he'll blame the dog, who "
     "slept through his own framing."
 )
 
 
-def main() -> None:
-    out_dir = Path(os.environ.get("MAKEFUN_OUTPUT_DIR", "/output"))
-    out_dir.mkdir(parents=True, exist_ok=True)
-    (out_dir / "entry.txt").write_text(LINE, encoding="utf-8")
+def emit_confession():
+    target_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(target_dir, exist_ok=True)
+    destination = os.path.join(target_dir, "entry.txt")
+    with open(destination, "w", encoding="utf-8") as handle:
+        handle.write(CONFESSION)
 
 
 if __name__ == "__main__":
-    main()
+    emit_confession()
